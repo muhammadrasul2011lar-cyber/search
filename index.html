@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Searching</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 400px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.input-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+input {
+  width: 100%;
+  padding: 14px 15px;
+  border-radius: 25px;
+  border: 2px solid #ccc;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input:focus {
+  border-color: #00c853;
+  box-shadow: 0 0 8px #00c853;
+}
+
+input::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+button {
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  background: #007bff;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #0056b3;
+  transform: scale(1.05);
+}
+
+button:active { transform: scale(0.95); }
+
+@media (max-width: 600px) {
+  .container { width: 90%; padding: 20px; }
+}
+
+.typing {
+  border-right: 2px solid #007bff;
+  display: inline-block;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { border-color: #007bff; }
+  25%, 75% { border-color: transparent; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Smart Qidiruv</h2>
+  <div class="input-wrapper">
+    <input type="text" id="query" placeholder="Nimani qidiryapsiz?" oninput="resetTimer()">
+  </div>
+  <button id="goBtn" onclick="redirectSite()">Borish</button>
+</div>
+
+<script>
+let timer;
+let typingTimer;
+
+function resetTimer() {
+    // Clear previous timer
+    clearTimeout(timer);
+
+    // Start 10s countdown for auto submit
+    timer = setTimeout(() => {
+        redirectSite();
+    }, 10000);
+
+    // Typing animation
+    const input = document.getElementById('query');
+    input.classList.add('typing');
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => input.classList.remove('typing'), 500);
+}
+
+function redirectSite() {
+    clearTimeout(timer);
+    const query = document.getElementById('query').value.trim().toLowerCase();
+    if(!query) return alert('Iltimos, narsa kiriting.');
+    let url = '';
+
+    if(query.includes('youtube')) url = 'https://www.youtube.com';
+    else if(query.includes('google')) url = 'https://www.google.com';
+    else if(query.includes('facebook')) url = 'https://www.facebook.com';
+    else if(query.includes('twitter')) url = 'https://www.twitter.com';
+    else if(query.includes('wikipedia')) url = 'https://www.wikipedia.org';
+    else url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+
+    window.location.href = url;
+}
+</script>
+
+</body>
+</html>
